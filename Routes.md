@@ -10,7 +10,7 @@ Parameters are described as **/:parameter** which the route requires
 ## User routes: /api/u/*
 The following are the routes contained in the user route.
 
-### GET /current (Private)
+### GET / (Private)
 This private route will retrieve information on the current logged in user. The information provided is:
 * email: user email
 * role: user role in the organization
@@ -30,12 +30,9 @@ This is an example of the response:
 }
 ```
 
-### POST /preregister (Public)
-This route will preregister a user by adding them to the mailing list. It requires the email, firstName, lastName provided in the POST body and will use the MailChimp API key to access and add the user to the mailing list
-
-
 ### POST /changepw (Private)
 This route will allow the user to change password. It requires a user to be logged in and the new password provided in the POST body. Front-end validation required for the password and repeated password to match. API will check if the new hash matches current hash and can return a 412 status with `{"samepassword": "The password needs to be different than your current"}` error.
+
 
 ## Profile routes: /api/p/*
 
@@ -44,13 +41,6 @@ This route will return user's profile information.
 
 ### POST / (Private)
 This route will update users' profile information provided the data in the POST body. The API provides the proper validation and will return errors if there are any along with a 400 status. If the user has all the fields filled out the `isComplete` flag will automatically set to true.
-
-### GET /:user_id (Private)
-This route returns a user's profile information given the user id as a parameter.
-This route requires the user's role to be a `Director` or `Administrator`.
-
-### DELETE / (Private)
-Deletes current user and profile from database.
 
 ## Admin routes: /api/a/*
 These routes are tools used by Directors and Organizers, or authorized apps.
